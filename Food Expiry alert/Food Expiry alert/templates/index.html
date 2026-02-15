@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI-Powered Food Life Saver</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/2.1.0/tesseract.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🍏 AI-Powered Food Life Saver 🥦</h1>
+    <p>Track food expiry, upload receipts, scan barcodes, get reminders, and reduce food waste efficiently.</p>
+    
+    <h2>Manual Food Entry</h2>
+    <form id="foodForm">
+      <div class="form-group">
+        <label for="foodItem" class="form-heading">Food Item:</label>
+        <input type="text" id="foodItem" name="foodItem" required placeholder="e.g., Milk, Bread">
+      </div>
+
+      <div class="form-group">
+        <label for="purchaseDate" class="form-heading">Purchase Date:</label>
+        <input type="date" id="purchaseDate" name="purchaseDate" required>
+      </div>
+
+      <div class="action-buttons">
+        <button id="addFoodBtn" type="button" class="small-btn">➕ Add Food</button>
+        
+        <div class="form-group inline-group">
+          <label for="receiptUpload" class="form-heading">Upload your <br> receipt image:</label>
+          <input type="file" id="receiptUpload" accept="image/*">
+          <button id="processReceiptBtn" type="button">📸 Process Receipt</button>
+        </div>
+
+        <br>
+        <button id="startVoiceBtn" type="button" class="small-btn">🎙 Start Voice Command</button>
+      </div>
+    </form>
+
+    <h2>📦 Barcode Scan Product</h2>
+    <button id="startScanBtn" type="button">🎯 Start Scanning</button>
+    <button id="stopScanBtn" type="button">🛑 Stop Scanning</button>
+    <div id="scanner" class="scanner-box"></div>
+    <p id="scanStatus"></p>
+
+    <h2>📋 Food Inventory</h2>
+    <table id="foodTable">
+      <thead>
+        <tr>
+          <th>🍽 Food Item</th>
+          <th>🛒 Purchase Date</th>
+          <th>⏳ Expiry Date</th>
+          <th>⚠ Status</th>
+          <th>🗑 Action</th>
+        </tr>
+      </thead>
+      <tbody id="foodList"></tbody>
+    </table>
+
+    <h2>🥗 Recipe Suggestions</h2>
+    
+    <p class="recipe-description">Select ingredients from your inventory to get AI-powered recipe suggestions.</p>
+
+    <label for="recipeIngredients" class="form-heading">Choose Ingredients:</label>
+    <div class="ingredients-center">
+      <select id="recipeIngredients" multiple size="5" title="Choose Ingredients"></select>
+    </div>
+
+    <button id="getRecipeBtn" type="button">🍽 Get Recipe Suggestions</button>
+    <p id="recipeResult"></p>
+    
+  </div>
+</body>
+</html>
